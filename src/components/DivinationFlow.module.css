@@ -1,0 +1,512 @@
+.flowContainer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  pointer-events: none;
+  z-index: 15;
+}
+
+.inputPanel {
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 800px;
+  padding: 20px;
+  box-sizing: border-box;
+  animation: fadeIn 0.8s ease-out forwards;
+  position: relative !important;
+  left: -48px !important;
+  top: -20px !important;
+}
+
+.panelTitle {
+  font-family: 'Inter', 'Noto Sans SC', sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  color: #fbbf24;
+  margin: 0 0 35px 0;
+  letter-spacing: 2px;
+  text-shadow: 0 0 12px rgba(251, 191, 36, 0.5);
+  text-align: center;
+}
+
+.inputWrapper {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-bottom: 45px;
+}
+
+.textInput {
+  width: 650px;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid rgba(196, 167, 255, 0.35);
+  padding: 12px 10px;
+  color: #ffffff;
+  font-family: 'Inter', 'Noto Sans SC', sans-serif;
+  font-size: 22px;
+  text-align: center;
+  outline: none;
+  transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.textInput:focus {
+  border-bottom-color: #fbbf24;
+  filter: drop-shadow(0 4px 10px rgba(251, 191, 36, 0.45));
+}
+
+.textInput::placeholder {
+  color: rgba(255, 255, 255, 0.25);
+  transition: color 0.3s ease;
+}
+
+.textInput:focus::placeholder {
+  color: rgba(255, 255, 255, 0.1);
+}
+
+/* Confirm Button styling */
+.confirmBtn {
+  position: relative;
+  width: 380px;
+  height: 72px;
+  background: linear-gradient(90deg, #240b4c 0%, #46147a 50%, #240b4c 100%);
+  border: 2.5px solid #7c3aed;
+  border-radius: 14px;
+  color: #ffffff;
+  cursor: pointer;
+  outline: none;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  box-shadow: 
+    0 6px 12px rgba(0, 0, 0, 0.85),
+    inset 0 0 8px rgba(124, 58, 237, 0.15);
+}
+
+.innerBorder {
+  position: relative;
+  width: calc(100% - 4px);
+  height: calc(100% - 4px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 11px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  box-sizing: border-box;
+}
+
+.playIcon {
+  font-size: 20px;
+  color: #ffffff;
+  text-shadow: 0 0 5px rgba(255, 255, 255, 0.6);
+  margin-top: -2px;
+}
+
+.btnText {
+  font-family: 'Inter', 'Noto Sans SC', sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-shadow: 0 0 5px rgba(255, 255, 255, 0.4);
+}
+
+.confirmBtn:hover:not(:disabled) {
+  transform: scale(1.02) translateY(-2px);
+  background: linear-gradient(90deg, #320f66 0%, #5b1a9c 50%, #320f66 100%);
+  border-color: #9d7df2;
+  box-shadow: 
+    0 12px 24px rgba(0, 0, 0, 0.85),
+    0 0 15px rgba(157, 125, 242, 0.35),
+    inset 0 0 15px rgba(157, 125, 242, 0.2);
+}
+
+.confirmBtn:hover:not(:disabled) .playIcon {
+  animation: playPulse 1s ease-in-out infinite alternate;
+}
+
+.confirmBtn:active:not(:disabled) {
+  transform: scale(0.98);
+  box-shadow: 
+    0 4px 8px rgba(0, 0, 0, 0.95),
+    inset 0 0 6px rgba(124, 58, 237, 0.1);
+}
+
+.confirmBtn:disabled {
+  background: #191424;
+  border-color: rgba(124, 58, 237, 0.15);
+  color: rgba(255, 255, 255, 0.2);
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.confirmBtn:disabled .playIcon {
+  color: rgba(255, 255, 255, 0.12);
+  text-shadow: none;
+}
+
+.confirmBtn:disabled .btnText {
+  text-shadow: none;
+}
+
+.sheen {
+  position: absolute;
+  top: -100px;
+  left: -150px;
+  width: 50px;
+  height: 300px;
+  background: rgba(255, 255, 255, 0.1);
+  transform: rotate(35deg);
+  pointer-events: none;
+}
+
+.confirmBtn:hover:not(:disabled) .sheen {
+  left: 450px;
+  transition: left 0.8s ease-in-out;
+}
+
+/* Drawing stage placeholder */
+.drawingStage {
+  pointer-events: auto;
+  color: white;
+  text-align: center;
+  animation: fadeIn 0.5s ease-out forwards;
+}
+
+.debugInfo {
+  background: rgba(0, 0, 0, 0.7);
+  padding: 20px;
+  border-radius: 8px;
+  font-family: monospace;
+}
+
+/* ==========================================================================
+   Shuffling Phase Styles (Mahjong mixing action)
+   ========================================================================== */
+.shuffleArea {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 15;
+  animation: fadeIn 0.6s ease-out forwards;
+  /* Crucial: Enable 3D perspective and preserve-3d! */
+  perspective: 8000px;
+  transform-style: preserve-3d;
+}
+
+.shuffleCard {
+  position: absolute;
+  width: 52px;
+  height: 88px;
+  border-radius: 4px;
+  background-color: #140e21;
+  border: 1px solid rgba(107, 33, 168, 0.45);
+  box-shadow: none;
+  overflow: hidden;
+  will-change: left, top, transform, box-shadow;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  /* Ultra-smooth hardware accelerated translations matching the 600ms tick */
+  transition: 
+    left 0.6s ease-in-out, 
+    top 0.6s ease-in-out, 
+    transform 0.6s ease-in-out;
+}
+
+.cardImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+}
+
+.shuffleArea.interactive {
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.cutPrompt {
+  position: absolute;
+  bottom: 60px;
+  left: 46%;
+  transform: translateX(-50%);
+  font-family: 'SimHei', 'Heiti SC', 'Noto Sans SC', sans-serif;
+  font-size: 26px;
+  font-weight: 900;
+  color: #ffffff;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8), 0 0 15px rgba(255, 255, 255, 0.35);
+  background: rgba(15, 10, 25, 0.8);
+  padding: 8px 24px;
+  border-radius: 30px;
+  border: none;
+  z-index: 100;
+}
+
+@keyframes playPulse {
+  0% {
+    transform: scale(1);
+    text-shadow: 0 0 5px rgba(255, 255, 255, 0.6);
+  }
+  100% {
+    transform: scale(1.12);
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.85);
+  }
+}
+
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.inputPanel.dissolved {
+  animation: fadeOutPanel 1.6s cubic-bezier(0.25, 1, 0.5, 1) forwards !important;
+  pointer-events: none;
+}
+
+@keyframes fadeOutPanel {
+  0% {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0px);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-20px);
+    filter: blur(5px);
+  }
+}
+
+@keyframes pulseStatus {
+  0% {
+    opacity: 0.65;
+    transform: translateX(-50%) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(-50%) scale(1.02);
+  }
+}
+
+/* 3D Card Flipping Styles */
+.cardInner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.shuffleCard.flipped .cardInner {
+  transform: rotateY(180deg);
+}
+
+.cardFront,
+.cardBack {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.cardFront {
+  z-index: 2;
+  transform: rotateY(0deg);
+  background-color: #140e21;
+}
+
+.cardBack {
+  transform: rotateY(180deg);
+  background-color: #1a102f;
+  border: 1px solid rgba(168, 85, 247, 0.4);
+}
+
+/* Glassmorphism Tarot Reading Panel */
+.readingPanel {
+  position: absolute;
+  top: 80px;
+  right: 80px;
+  width: 600px;
+  height: 680px;
+  background: rgba(20, 12, 34, 0.72);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(168, 85, 247, 0.35);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.8), 0 0 20px rgba(168, 85, 247, 0.15);
+  border-radius: 12px;
+  padding: 30px;
+  color: #ffffff;
+  font-family: 'Inter', 'Noto Sans SC', sans-serif;
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: pullDownPanel 1.0s cubic-bezier(0.25, 1, 0.5, 1) 0.5s forwards;
+  z-index: 2100;
+  pointer-events: auto;
+}
+
+.reportHeader {
+  text-align: left;
+  border-bottom: 2px solid rgba(168, 85, 247, 0.5);
+  padding-bottom: 12px;
+  margin-bottom: 20px;
+}
+
+.reportTitle {
+  font-size: 26px;
+  font-weight: bold;
+  color: #c084fc;
+  text-shadow: 0 0 10px rgba(168, 85, 247, 0.5);
+  margin: 0;
+}
+
+.reportSubtitle {
+  font-size: 12px;
+  color: #a78bfa;
+  margin-top: 4px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.metaInfo {
+  background: rgba(168, 85, 247, 0.1);
+  border-left: 4px solid #a855f7;
+  padding: 12px 16px;
+  border-radius: 4px;
+  margin-bottom: 20px;
+  font-size: 14px;
+  color: #e9d5ff;
+}
+
+.metaInfo p {
+  margin: 4px 0;
+}
+
+.sectionTitle {
+  font-size: 17px;
+  color: #c084fc;
+  border-bottom: 1px solid rgba(168, 85, 247, 0.3);
+  padding-bottom: 4px;
+  margin-top: 25px;
+  margin-bottom: 15px;
+  font-weight: 700;
+}
+
+.cardsGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 20px;
+  justify-content: center;
+}
+
+.cardReportItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 105px;
+  background: rgba(26, 16, 47, 0.6);
+  border: 1px solid rgba(168, 85, 247, 0.3);
+  border-radius: 6px;
+  padding: 8px;
+  box-shadow: none;
+}
+
+.cardImgWrapper {
+  width: 80px;
+  height: 136px;
+  border-radius: 3px;
+  overflow: hidden;
+  border: 1px solid rgba(168, 85, 247, 0.35);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #140e21;
+}
+
+.cardImgWrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cardImgWrapper.reversed img {
+  transform: rotate(180deg);
+}
+
+.cardReportMeta {
+  text-align: center;
+  margin-top: 6px;
+}
+
+.cardReportMeta h3 {
+  font-size: 12px;
+  margin: 0;
+  color: #e9d5ff;
+}
+
+.reversedLabel {
+  font-size: 10px;
+  color: #e879f9;
+  font-weight: bold;
+}
+
+.posTag {
+  font-size: 10px;
+  color: #a78bfa;
+  margin: 2px 0 0 0;
+  font-weight: 500;
+}
+
+.readingContent {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.readingContent::-webkit-scrollbar {
+  width: 6px;
+}
+
+.readingContent::-webkit-scrollbar-thumb {
+  background: rgba(168, 85, 247, 0.35);
+  border-radius: 3px;
+}
+
+.readingContent::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@keyframes pullDownPanel {
+  from {
+    opacity: 0;
+    transform: translateY(-400px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}

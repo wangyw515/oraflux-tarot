@@ -1,0 +1,100 @@
+.sidebar {
+  width: 25%; /* Expanded to 25% to the right as requested */
+  background: rgba(12, 6, 21, 0.75);
+  border-right: 1.5px solid rgba(196, 167, 255, 0.12);
+  display: flex;
+  flex-direction: column;
+  padding: 14px;
+  box-sizing: border-box;
+  overflow-y: auto;
+}
+
+.sidebarTitle {
+  font-family: 'Orbitron', 'Inter', 'Noto Sans SC', sans-serif;
+  font-size: 18.5px; /* Made even larger as requested */
+  font-weight: 700;
+  color: #c4a7ff;
+  margin: 0 0 10px 0;
+  letter-spacing: 1.2px;
+  text-align: center;
+}
+
+.suitList {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 12px;
+  width: 100%;
+}
+
+.suitBtn {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 6px;
+  width: 100%;
+  max-width: 145px; /* Keeps button narrower and centered */
+  padding: 5px 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  outline: none;
+}
+
+.suitBtn:hover {
+  background: rgba(139, 92, 246, 0.1);
+  border-color: rgba(196, 167, 255, 0.3);
+}
+
+.suitBtn.active {
+  background: rgba(124, 58, 237, 0.25);
+  border-color: #7c3aed;
+  box-shadow: 0 0 10px rgba(124, 58, 237, 0.15);
+}
+
+.suitName {
+  font-size: 13.5px; /* Increased font-size as requested */
+  font-weight: 700;
+  color: #e2daeb;
+  white-space: nowrap;
+}
+
+.suitBtn.active .suitName {
+  color: #fbbf24;
+}
+
+.suitCount {
+  font-size: 10px; /* Balanced size for 22/78 style label */
+  color: rgba(255, 255, 255, 0.4);
+  background: rgba(0, 0, 0, 0.3);
+  padding: 1px 4px;
+  border-radius: 4px;
+}
+
+.descPanel {
+  flex-grow: 1;
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  border-radius: 8px;
+  padding: 10px 12px; /* Reduced from 16px */
+  margin-bottom: 12px; /* Reduced from 25px */
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.descTitle {
+  font-size: 13px;
+  font-weight: 700;
+  color: #fbbf24;
+  margin: 0;
+}
+
+.descContent {
+  font-size: 12px;
+  line-height: 1.5;
+  color: #a78bfa;
+  margin: 0;
+}

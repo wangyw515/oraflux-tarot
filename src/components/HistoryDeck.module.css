@@ -1,0 +1,93 @@
+.deckContainer {
+  position: absolute;
+  width: 372px;
+  height: 558px;
+  z-index: 8;
+  cursor: pointer;
+  /* Lying flat on the table with 3D perspective */
+  transform: perspective(1000px) rotateX(28deg);
+  transform-origin: bottom center;
+  transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), filter 0.3s ease;
+  animation: fadeInDeck 1.5s cubic-bezier(0.25, 1, 0.5, 1) backwards;
+}
+
+.deckImage {
+  position: relative;
+  left: -132px;
+  top: -75px;
+  width: 372px;
+  height: 558px;
+  display: block;
+  object-fit: contain;
+  transform: translate(0px, 12.2852px);
+  /* Darken the scroll image and desaturate slightly to blend with the mysterious background */
+  filter: brightness(0.55) contrast(1.15) saturate(0.8) drop-shadow(0 12px 18px rgba(0, 0, 0, 0.95));
+  transition: filter 0.3s ease, transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* Wavy script handwriting overlay */
+.scribbleOverlay {
+  position: absolute;
+  left: -132px;
+  top: -75px;
+  width: 372px;
+  height: 558px;
+  pointer-events: none;
+  /* Inline SVG with curvy, flowing strokes simulating ancient occult script */
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='372' height='558' viewBox='0 0 372 558'><g stroke='%230b0713' stroke-width='2.2' fill='none' opacity='0.75' stroke-linecap='round'><path d='M 130 160 c 5 -9, 10 9, 15 0 c 5 -9, 10 9, 15 0 c 5 -9, 10 9, 15 0 c 5 -9, 10 9, 15 0 c 5 -9, 10 9, 15 0 c 5 -9, 10 9, 15 0 c 5 -9, 10 9, 15 0'/><path d='M 135 190 c 6 -8, 12 8, 18 0 c 4 -8, 8 8, 12 0 c 6 -8, 12 8, 18 0 c 6 -8, 12 8, 18 0 c 4 -8, 8 8, 12 0 c 6 -8, 12 8, 18 0'/><path d='M 128 220 c 5 -10, 9 10, 14 0 c 5 -10, 9 10, 14 0 c 5 -10, 9 10, 14 0 c 5 -10, 9 10, 14 0 c 5 -10, 9 10, 14 0 c 5 -10, 9 10, 14 0 c 5 -10, 9 10, 14 0'/><path d='M 138 250 c 7 -8, 13 8, 20 0 c 7 -8, 13 8, 20 0 c 7 -8, 13 8, 20 0 c 7 -8, 13 8, 20 0 c 7 -8, 13 8, 20 0'/><path d='M 130 280 c 5 -9, 10 9, 15 0 c 5 -9, 10 9, 15 0 c 5 -9, 10 9, 15 0 c 5 -9, 10 9, 15 0 c 5 -9, 10 9, 15 0 c 5 -9, 10 9, 15 0 c 5 -9, 10 9, 15 0'/><path d='M 135 310 c 6 -8, 12 8, 18 0 c 4 -8, 8 8, 12 0 c 6 -8, 12 8, 18 0 c 6 -8, 12 8, 18 0 c 4 -8, 8 8, 12 0 c 6 -8, 12 8, 18 0'/><path d='M 128 340 c 5 -10, 9 10, 14 0 c 5 -10, 9 10, 14 0 c 5 -10, 9 10, 14 0 c 5 -10, 9 10, 14 0 c 5 -10, 9 10, 14 0 c 5 -10, 9 10, 14 0 c 5 -10, 9 10, 14 0'/><path d='M 138 370 c 7 -8, 13 8, 20 0 c 7 -8, 13 8, 20 0 c 7 -8, 13 8, 20 0 c 7 -8, 13 8, 20 0 c 7 -8, 13 8, 20 0'/><path d='M 130 400 c 5 -9, 10 9, 15 0 c 5 -9, 10 9, 15 0 c 5 -9, 10 9, 15 0 c 5 -9, 10 9, 15 0 c 5 -9, 10 9, 15 0 c 5 -9, 10 9, 15 0 c 5 -9, 10 9, 15 0'/></g></svg>");
+  background-size: contain;
+  background-repeat: no-repeat;
+  mix-blend-mode: multiply;
+  transform: translate(0px, 12.2852px);
+  /* Tweak this rotation value if you want the script to match the scroll tilt angle exactly! */
+  /* transform: translate(0px, 12.2852px) rotate(-22deg); */
+  transition: filter 0.3s ease, transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  opacity: 0.8;
+}
+
+.deckContainer:hover {
+  /* Lift the container slightly on hover */
+  transform: perspective(1000px) rotateX(28deg) scale(1.03) translateY(-6px);
+}
+
+.deckContainer:hover .deckImage {
+  /* Brighten slightly on hover for interactive feedback */
+  filter: brightness(0.7) contrast(1.15) saturate(0.9)
+    drop-shadow(0 0 15px rgba(168, 85, 247, 0.75))
+    drop-shadow(0 0 35px rgba(168, 85, 247, 0.55))
+    drop-shadow(0 20px 25px rgba(0, 0, 0, 0.95));
+  transform: translate(0px, 6.2852px);
+}
+
+.deckContainer:hover .scribbleOverlay {
+  transform: translate(0px, 6.2852px);
+  opacity: 1;
+}
+
+/* Clean fade-out dissolve effect */
+.deckContainer.dissolved {
+  animation: burnDeckToAshes 1.5s cubic-bezier(0.25, 1, 0.5, 1) forwards !important;
+  pointer-events: none;
+}
+
+@keyframes burnDeckToAshes {
+  0% {
+    transform: perspective(1000px) rotateX(28deg);
+    opacity: 1;
+  }
+  100% {
+    transform: perspective(1000px) rotateX(28deg) translateY(-30px);
+    opacity: 0;
+  }
+}
+
+@keyframes fadeInDeck {
+  0% {
+    transform: perspective(1000px) rotateX(28deg) translateY(-30px);
+    opacity: 0;
+  }
+  100% {
+    transform: perspective(1000px) rotateX(28deg) translateY(0);
+    opacity: 1;
+  }
+}

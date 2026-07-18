@@ -1,0 +1,24 @@
+.viewport {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #000;
+  overflow: hidden;
+  position: relative;
+  left: -1px;
+  top: -2px;
+}
+
+.stageContainer {
+  width: 1656px;
+  height: 931px;
+  position: relative;
+  transform-origin: center center;
+  flex-shrink: 0;
+  overflow: hidden;
+  box-shadow: 0 0 50px rgba(0, 0, 0, 0.8);
+  left: 50px;
+  top: 4px;
+}

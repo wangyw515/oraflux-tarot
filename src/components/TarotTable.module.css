@@ -1,0 +1,81 @@
+.table {
+  position: absolute;
+  top: 139px;
+  left: -76px;
+  width: 1714.29px;
+  height: 909.278px;
+  transform: translate(0px, -107.992px);
+  background-color: #0c0715;
+  /* Dark sci-fi overlay gradient on top of the desktop image */
+  background-image: 
+    linear-gradient(to bottom, rgba(16, 9, 29, 0.1) 0%, rgba(0, 0, 0, 0.8) 100%),
+    url('/UI元素/tarot_desktop.png');
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  background-position: top center;
+  border-radius: 140px 140px 0 0;
+  /* Dark shadow to blend with the background, removing the HUD border glow */
+  box-shadow: 
+    0 -10px 30px rgba(0, 0, 0, 0.95),
+    inset 0 0 150px rgba(0, 0, 0, 0.95);
+  overflow: hidden;
+  z-index: 2;
+  transition: 
+    transform 2.0s cubic-bezier(0.25, 1, 0.3, 1), 
+    border-radius 2.0s cubic-bezier(0.25, 1, 0.3, 1),
+    box-shadow 2.0s cubic-bezier(0.25, 1, 0.3, 1);
+}
+
+.table.zoomed {
+  transform: translate(0px, -107.992px) scale(1.15) translateY(-30px);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* Smooth fade-in overlay for the top-view purple fabric */
+.table::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url('/UI元素/tarot_topview.jpg');
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  background-position: center;
+  opacity: 0;
+  transition: opacity 2.0s cubic-bezier(0.25, 1, 0.3, 1);
+  z-index: 1; /* Render below smokeOverlay but above the desktop image */
+  pointer-events: none;
+}
+
+.table.zoomed::after {
+  opacity: 1;
+}
+
+/* Subtle magical mist overlay using full_cloth texture - toned down to 0.06 opacity for dark sci-fi theme */
+.smokeOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 200%;
+  height: 200%;
+  background-image: url('/UI元素/full_cloth.png');
+  background-size: 50% 50%;
+  background-repeat: repeat;
+  opacity: 0.07;
+  pointer-events: none;
+  z-index: 2;
+  mix-blend-mode: color-dodge;
+  animation: smokeMove 120s linear infinite;
+}
+
+@keyframes smokeMove {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  100% {
+    transform: translate(-25%, -25%) rotate(5deg);
+  }
+}

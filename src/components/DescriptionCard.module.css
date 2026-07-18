@@ -1,0 +1,119 @@
+.card {
+  position: absolute;
+  width: 130px;
+  height: 100px;
+  /* Darker purple-black semi-translucent glass background */
+  background: rgba(12, 6, 21, 0.92);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: 8px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  z-index: 5;
+  
+  /* Lying flat on the table matching the packs */
+  transform: perspective(1000px) rotateX(20deg);
+  transform-origin: bottom center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  animation: fadeInCard 1.5s cubic-bezier(0.25, 1, 0.5, 1) backwards;
+}
+
+.card:hover,
+.card.hovered {
+  transform: perspective(1000px) rotateX(20deg) translateY(-6px) !important;
+  /* Gold border and glow styling */
+  border: 2px solid #ca8a04 !important;
+  box-shadow: 
+    0 8px 16px rgba(0, 0, 0, 0.95),
+    0 0 15px rgba(202, 138, 4, 0.4),
+    inset 0 0 12px rgba(202, 138, 4, 0.2) !important;
+  z-index: 7;
+}
+
+.card:hover .title,
+.card.hovered .title {
+  color: #fbbf24 !important;
+  text-shadow: 0 0 6px rgba(251, 191, 36, 0.4) !important;
+}
+
+
+.title {
+  font-family: 'Orbitron', 'Inter', 'Noto Sans SC', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  margin: 0;
+  padding: 0;
+}
+
+.englishFont {
+  font-family: 'Times New Roman', Times, serif !important;
+  font-size: 16px !important;
+}
+
+/* Themes - Clean and visible physical card borders, tuned down glow */
+.gold {
+  border: 2px solid #ca8a04;
+  box-shadow: 
+    0 3px 5px rgba(0, 0, 0, 0.95),
+    0 5px 10px rgba(0, 0, 0, 0.95),
+    inset 0 0 8px rgba(202, 138, 4, 0.1);
+}
+.gold .title {
+  color: #fbbf24;
+  text-shadow: 0 0 4px rgba(251, 191, 36, 0.25);
+}
+.gold:hover {
+  box-shadow: 
+    0 6px 12px rgba(0, 0, 0, 0.9),
+    0 0 8px rgba(202, 138, 4, 0.12),
+    inset 0 0 10px rgba(202, 138, 4, 0.1);
+}
+
+.purple {
+  border: 2px solid #6f5d8c;
+  box-shadow: 
+    0 3px 5px rgba(0, 0, 0, 0.95),
+    0 5px 10px rgba(0, 0, 0, 0.95),
+    inset 0 0 8px rgba(124, 104, 156, 0.08);
+}
+.purple .title {
+  color: #e2daeb;
+  text-shadow: 0 0 4px rgba(226, 218, 235, 0.25);
+}
+.purple:hover {
+  box-shadow: 
+    0 6px 12px rgba(0, 0, 0, 0.9),
+    0 0 8px rgba(124, 104, 156, 0.12),
+    inset 0 0 10px rgba(124, 104, 156, 0.1);
+}
+
+/* Clean fade-out dissolve effect */
+.card.dissolved {
+  animation: burnCardToAshes 1.5s cubic-bezier(0.25, 1, 0.5, 1) forwards !important;
+  pointer-events: none;
+}
+
+@keyframes burnCardToAshes {
+  0% {
+    transform: perspective(1000px) rotateX(20deg);
+    opacity: 1;
+  }
+  100% {
+    transform: perspective(1000px) rotateX(20deg) translateY(-20px);
+    opacity: 0;
+  }
+}
+
+@keyframes fadeInCard {
+  0% {
+    transform: perspective(1000px) rotateX(20deg) translateY(-20px);
+    opacity: 0;
+  }
+  100% {
+    transform: perspective(1000px) rotateX(20deg) translateY(0);
+    opacity: 1;
+  }
+}

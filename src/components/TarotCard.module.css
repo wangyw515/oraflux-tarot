@@ -1,0 +1,84 @@
+.cardWrapper {
+  position: relative;
+  width: 68px;
+  height: 116px;
+  cursor: pointer;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 2px 4px 8px rgba(0, 0, 0, 0.6);
+  background-color: #0b0514;
+  background-image: url('/塔罗牌面/00背面.png');
+  background-size: cover;
+  background-position: center;
+  transition: 
+    transform 0.18s cubic-bezier(0.25, 0.8, 0.25, 1), 
+    box-shadow 0.18s ease, 
+    border-color 0.18s ease;
+  z-index: 2;
+  flex-shrink: 0;
+  user-select: none;
+  
+  /* GPU Hardware Acceleration */
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+  will-change: transform, opacity;
+}
+
+.cardImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.glowOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0;
+  border-radius: 6px;
+  box-shadow: inset 0 0 15px rgba(155, 92, 255, 0.6);
+  transition: opacity 0.18s ease;
+}
+
+/* Hover effects */
+.cardWrapper:hover {
+  transform: translate3d(0, -12px, 0) scale(1.06) rotate(1.5deg);
+  z-index: 20 !important;
+  border-color: #c4a7ff;
+  box-shadow: 
+    0 12px 24px rgba(0, 0, 0, 0.85),
+    0 0 14px rgba(155, 92, 255, 0.7);
+}
+
+.cardWrapper:hover .glowOverlay {
+  opacity: 1;
+}
+
+/* Very subtle label at the bottom of the card that shows on hover */
+.cardLabel {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: rgba(12, 6, 21, 0.85);
+  color: #fbbf24;
+  font-size: 10px;
+  text-align: center;
+  padding: 3px 0;
+  font-weight: 700;
+  opacity: 0;
+  transform: translateY(100%);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+  font-family: 'Noto Sans SC', sans-serif;
+  letter-spacing: 0.5px;
+}
+
+.cardWrapper:hover .cardLabel {
+  opacity: 1;
+  transform: translateY(0);
+}
