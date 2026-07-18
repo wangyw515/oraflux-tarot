@@ -1,0 +1,5 @@
+{
+  "rewrites": [
+    { "source": "/api/divine", "destination": "/api/divine.js" }
+  ]
+}
